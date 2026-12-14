@@ -1,5 +1,20 @@
 # Cisco IOS Commands Cheatsheet
 
+## Table of Contents
+
+1. **CLI Navigation & Keyboard Shortcuts**
+2. **User EXEC Mode** (`Router>`)
+3. **Privileged EXEC Mode** (`Router#`)
+4. **Global Configuration Mode** (`Router(config)#`)
+5. **Interface Configuration Submode** (`Router(config-if)#`)
+6. **Line Configuration Submode** (`Router(config-line)#`)
+7. **Routing Protocol Submode** (`Router(config-router)#`)
+8. **VLAN Configuration & Trunking**
+9. **Dynamic Trunking Protocol (DTP)**
+10. **Inter-VLAN Routing & Layer 3 Switching**
+11. **Port Security**
+12. **Spanning Tree Protocol (STP)**
+
 ## 1. CLI Navigation & Keyboard Shortcuts
 - **Tab**: Autocomplete partially typed commands or keywords.
 - **Ctrl + A**: Move cursor to the beginning of the line.
