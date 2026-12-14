@@ -161,3 +161,106 @@ Configures IP routing protocols (RIP, IGRP, etc.).
 | `timers basic Update Invalid Holddown Flush` | Adjust routing protocol update, invalid, holddown, and flush timers. |
 | `no timers basic` | Revert timers back to default values. |
 | `variance value` | Set multiplier for unequal-cost load balancing in IGRP. |
+
+---
+
+## 8. VLAN Configuration & Trunking
+Configures Virtual LANs, access ports, voice ports, and 802.1Q trunks on Layer 2 switches.
+
+| Command | Description |
+| :--- | :--- |
+| `vlan vlan-id` | Enter VLAN configuration mode to create a VLAN. |
+| `name vlan-name` | Assign a descriptive name to a VLAN. |
+| `switchport mode access` | Set an interface to operate as a permanent static access port. |
+| `switchport access vlan vlan-id` | Assign an access port to a specific VLAN. |
+| `switchport voice vlan vlan-id` | Assign an access port to a Voice VLAN for attached IP phones. |
+| `mls qos trust cos` | Configure an access interface to trust Class of Service (CoS) Layer 2 QoS tags from an IP phone. |
+| `switchport mode trunk` | Force an interface into permanent 802.1Q trunking mode. |
+| `switchport trunk native vlan vlan-id` | Change the native (untagged) VLAN for an 802.1Q trunk link. |
+| `switchport trunk allowed vlan vlan-list` | Specify the list of VLANs allowed to pass traffic across a trunk link. |
+| `no switchport access vlan` | Reset port access membership back to default VLAN 1. |
+| `no switchport trunk native vlan` | Reset native VLAN on a trunk back to default VLAN 1. |
+| `no switchport trunk allowed vlan` | Reset allowed VLANs on a trunk to permit all VLANs. |
+| `no vlan vlan-id` | Delete a specific VLAN from the switch database. |
+| `delete flash:vlan.dat` / `delete vlan.dat` | Delete the entire VLAN database file stored in Flash memory. |
+| `show vlan brief` | Display single-line summaries of existing VLANs, their names, and active assigned ports. |
+| `show vlan [id vlan-id \| name vlan-name \| summary]` | View detailed VLAN database status by ID, name, or global count summary. |
+| `show interfaces [interface-id] switchport` | View administrative/operational mode, native VLAN, access VLAN, and trunk details for switch ports. |
+| `show interfaces trunk` | Display active trunk interfaces, allowed VLANs, and native VLAN statuses. |
+
+---
+
+## 9. Dynamic Trunking Protocol (DTP)
+Manages automatic Layer 2 trunk negotiation between Cisco switch ports.
+
+| Command | Description |
+| :--- | :--- |
+| `switchport mode dynamic auto` | Set port to passively convert to trunk if neighbor initiates or requests trunking. |
+| `switchport mode dynamic desirable` | Set port to actively negotiate trunking with neighbor interfaces. |
+| `switchport nonegotiate` | Disable DTP frame negotiation on a manual access or trunk port. |
+| `show dtp interface interface-id` | Display current DTP operational state, timers, and neighbor status. |
+
+---
+
+## 10. Inter-VLAN Routing & Layer 3 Switching
+Enables Layer 3 routing between VLANs via Router-on-a-Stick subinterfaces or Multilayer Switch SVIs and routed ports.
+
+| Command | Description |
+| :--- | :--- |
+| `interface interface_id.subinterface_id` | Create or enter a virtual subinterface on a router. |
+| `encapsulation dot1q vlan_id [native]` | Enable 802.1Q trunk encapsulation for a specific VLAN on a subinterface. |
+| `ip address ip-address subnet-mask` | Set default gateway IP address for a VLAN subinterface or Layer 3 interface. |
+| `interface vlan vlan-id` | Create or enter a Switch Virtual Interface (SVI) for Layer 3 VLAN routing. |
+| `ip routing` | Enable global IPv4 routing on a Layer 3 switch or router. |
+| `no switchport` | Convert a Layer 2 switchport into a Layer 3 routed interface. |
+| `show ip route` | View IP routing table entries and connected VLAN subnets. |
+| `show ip interface brief` | View status and assigned IP addresses for physical interfaces, subinterfaces, and SVIs. |
+
+---
+
+## 11. Port Security
+Protects switch access ports against unauthorized devices and MAC address flooding attacks.
+
+| Command | Description |
+| :--- | :--- |
+| `interface range type first - last` | Select a range of interfaces for bulk security configuration. |
+| `switchport port-security` | Enable Port Security on an access port. |
+| `switchport port-security maximum value` | Set maximum allowed secure MAC addresses on a port (default is 1). |
+| `switchport port-security mac-address mac-address` | Manually bind a static secure MAC address to an interface. |
+| `switchport port-security mac-address sticky` | Enable dynamic learning and auto-saving of connected MAC addresses to running-config. |
+| `switchport port-security aging {static \| time mins \| type {absolute \| inactivity}}` | Configure static/dynamic MAC address aging time and expiration type. |
+| `switchport port-security violation {shutdown \| restrict \| protect}` | Set security violation mode when an unauthorized MAC connects (`shutdown` err-disables port). |
+| `shutdown` then `no shutdown` | Manually re-enable a port that has been placed into `err-disabled` / `secure-shutdown` state. |
+| `show port-security` | View summary of port-security settings across all switch interfaces. |
+| `show port-security interface interface-id` | Display detailed security parameters, status, and violation counts for a specific port. |
+| `show port-security address` | List all secure static, dynamic, and sticky MAC addresses learned by the switch. |
+
+---
+
+## 12. Spanning Tree Protocol (STP)
+Prevents Layer 2 loops, configures root bridge election, and optimizes switch topology convergence.
+
+| Command | Description |
+| :--- | :--- |
+| `spanning-tree mode {pvst \| rapid-pvst \| mst}` | Configure global Spanning Tree Protocol mode (PVST+, Rapid-PVST+, or MST). |
+| `spanning-tree vlan vlan-id priority priority-value` | Set switch bridge priority for a VLAN in increments of 4096 (default 32768). |
+| `spanning-tree vlan vlan-id root primary` | Automatically lower priority to force switch to become the Root Bridge for a VLAN. |
+| `spanning-tree vlan vlan-id root secondary` | Set backup priority so switch becomes Root Bridge if primary fails. |
+| `spanning-tree cost value` | Override default STP port cost on an interface to influence root path selection. |
+| `spanning-tree port-priority value` | Modify interface port priority (0–240 in steps of 16) to resolve path ties. |
+| `spanning-tree portfast` | Enable PortFast on edge ports to transition immediately to forwarding. |
+| `spanning-tree portfast default` | Enable PortFast globally on all configured access interfaces. |
+| `spanning-tree bpduguard enable` | Place PortFast-enabled port into `err-disable` if any BPDU is received. |
+| `spanning-tree bpdufilter enable` | Prevent interface from sending or receiving BPDU frames. |
+| `spanning-tree guard root` | Enable Root Guard to prevent superior BPDUs from hijacking Root status. |
+| `spanning-tree guard loop` | Enable Loop Guard to prevent alternate/root ports from moving to forwarding on BPDU loss. |
+| `spanning-tree vlan vlan-id hello-time seconds` | Set BPDU hello transmission interval (default 2 seconds). |
+| `spanning-tree vlan vlan-id forward-time seconds` | Set listening and learning state transition time (default 15 seconds each). |
+| `spanning-tree vlan vlan-id max-age seconds` | Set max age timer before discarding stored BPDU info (default 20 seconds). |
+| `clear spanning-tree detected-protocols` | Reset detected STP migration protocol states on ports. |
+| `clear spanning-tree inconsistentports` | Re-enable ports blocked by Root Guard or Loop Guard. |
+| `show spanning-tree` | Display comprehensive STP status, root bridge ID, local bridge ID, and port states. |
+| `show spanning-tree vlan vlan-id` | Display detailed STP information for a specific VLAN. |
+| `show spanning-tree interface interface-id` | View STP port role (Root, Designated, Alternate), cost, priority, and state. |
+| `show spanning-tree summary` | View global summary of enabled STP features like PortFast, BPDU Guard, and Root roles. |
+
