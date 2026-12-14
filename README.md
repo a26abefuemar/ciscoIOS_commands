@@ -1,19 +1,19 @@
 # Cisco IOS Commands Cheatsheet
 
-## Table of Contents
+## Cisco IOS Cheatsheet — Table of Contents
 
-1. **CLI Navigation & Keyboard Shortcuts**
-2. **User EXEC Mode** (`Router>`)
-3. **Privileged EXEC Mode** (`Router#`)
-4. **Global Configuration Mode** (`Router(config)#`)
-5. **Interface Configuration Submode** (`Router(config-if)#`)
-6. **Line Configuration Submode** (`Router(config-line)#`)
-7. **Routing Protocol Submode** (`Router(config-router)#`)
-8. **VLAN Configuration & Trunking**
-9. **Dynamic Trunking Protocol (DTP)**
-10. **Inter-VLAN Routing & Layer 3 Switching**
-11. **Port Security**
-12. **Spanning Tree Protocol (STP)**
+1. [1. CLI Navigation & Keyboard Shortcuts](#1-cli-navigation--keyboard-shortcuts)
+2. [2. User EXEC Mode (`Router>`)](#2-user-exec-mode-router)
+3. [3. Privileged EXEC Mode (`Router#`)](#3-privileged-exec-mode-router)
+4. [4. Global Configuration Mode (`Router(config)#`)](#4-global-configuration-mode-routerconfig)
+5. [5. Interface Configuration Submode (`Router(config-if)#`)](#5-interface-configuration-submode-routerconfig-if)
+6. [6. Line Configuration Submode (`Router(config-line)#`)](#6-line-configuration-submode-routerconfig-line)
+7. [7. Routing Protocol Submode (`Router(config-router)#`)](#7-routing-protocol-submode-routerconfig-router)
+8. [8. VLAN Configuration & Trunking](#8-vlan-configuration--trunking)
+9. [9. Dynamic Trunking Protocol (DTP)](#9-dynamic-trunking-protocol-dtp)
+10. [10. Inter-VLAN Routing & Layer 3 Switching](#10-inter-vlan-routing--layer-3-switching)
+11. [11. Port Security](#11-port-security)
+12. [12. Spanning Tree Protocol (STP)](#12-spanning-tree-protocol-stp)
 
 ## 1. CLI Navigation & Keyboard Shortcuts
 - **Tab**: Autocomplete partially typed commands or keywords.
