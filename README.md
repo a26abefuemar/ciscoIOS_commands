@@ -14,6 +14,8 @@
 10. [10. Inter-VLAN Routing & Layer 3 Switching](#10-inter-vlan-routing--layer-3-switching)
 11. [11. Port Security](#11-port-security)
 12. [12. Spanning Tree Protocol (STP)](#12-spanning-tree-protocol-stp)
+13. [13. RIP Protocol Configuration](#13-rip-protocol-configuration)
+14. [14. Open Shortest Path First (OSPF) Configuration](#14-open-shortest-path-first-ospf-configuration)
 
 ## 1. CLI Navigation & Keyboard Shortcuts
 - **Tab**: Autocomplete partially typed commands or keywords.
@@ -278,4 +280,39 @@ Prevents Layer 2 loops, configures root bridge election, and optimizes switch to
 | `show spanning-tree vlan vlan-id` | Display detailed STP information for a specific VLAN. |
 | `show spanning-tree interface interface-id` | View STP port role (Root, Designated, Alternate), cost, priority, and state. |
 | `show spanning-tree summary` | View global summary of enabled STP features like PortFast, BPDU Guard, and Root roles. |
+
+---
+
+## 13. RIP Protocol Configuration
+Configures RIP distance-vector routing, version selection, network advertisements, and protocol verification.
+
+| Command | Description |
+| :--- | :--- |
+| `router rip` | Enter RIP routing process configuration mode. |
+| `version {1 \| 2}` | Select RIP version (Version 1 uses classful broadcasts; Version 2 supports classless routing, VLSM, and multicasts). |
+| `network network_address` | Associate a directly connected classful network with the RIP routing process. |
+| `show ip protocols` | View active RIP configuration, timers (update, invalid, holddown, flush), and advertised networks. |
+| `debug ip rip` | Enable real-time debugging output for incoming and outgoing RIP update messages. |
+
+---
+
+## 14. Open Shortest Path First (OSPF) Configuration
+Configures single-area OSPFv2 / OSPFv3 link-state routing, router IDs, area assignments, cost metrics, and interface settings.
+
+| Command | Description |
+| :--- | :--- |
+| `router ospf process-id` | Enter OSPF process configuration mode with a specified process ID (e.g., `router ospf 10`). |
+| `router-id router-id` | Statically assign a 32-bit router ID to uniquely identify the router in the OSPF domain. |
+| `network ip-address wildcard-mask area area-id` | Enable OSPF on matching interfaces and assign them to a specific OSPF area (e.g., `area 0`). |
+| `network ip-address 0.0.0.0 area area-id` | Explicitly enable OSPF on an exact interface IP address using a quad-zero wildcard mask. |
+| `passive-interface interface-id` | Suppress sending OSPF hello packets out an interface while continuing to advertise its connected subnet. |
+| `auto-cost reference-bandwidth Mbps` | Calculate OSPF interface cost metrics according to a customized reference bandwidth. |
+| `ip ospf cost cost` | Manually override and assign an explicit OSPF cost metric on an interface. |
+| `clear ip ospf process` | Restart active OSPF routing processes to force new router ID election and neighbor adjacency formation. |
+| `show ip ospf neighbor` | View discovered OSPF neighbors, priorities, operational states (e.g., FULL/DR/BDR), dead timers, and local interfaces. |
+| `show ip protocols` | Display active OSPF process parameters, assigned router ID, routing information sources, and advertised networks. |
+| `show ip ospf interface brief` | Brief summary of OSPF-enabled interfaces, process ID, area, cost, state, and neighbor counts. |
+| `show ip ospf interface [interface-id]` | Display detailed OSPF interface settings including network type, cost, and timer values. |
+| `show ip ospf database` | View summary of the OSPF Link-State Database (LSDB). |
+| `show ipv6 protocols` | Briefly inspect OSPFv3 process IDs, router IDs, and enabled IPv6 interfaces. |
 
