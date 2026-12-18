@@ -16,6 +16,8 @@
 12. [12. Spanning Tree Protocol (STP)](#12-spanning-tree-protocol-stp)
 13. [13. RIP Protocol Configuration](#13-rip-protocol-configuration)
 14. [14. Open Shortest Path First (OSPF) Configuration](#14-open-shortest-path-first-ospf-configuration)
+15. [15. Secure Access & Device Hardening](#15-secure-access--device-hardening)
+
 
 ## 1. CLI Navigation & Keyboard Shortcuts
 - **Tab**: Autocomplete partially typed commands or keywords.
@@ -316,3 +318,28 @@ Configures single-area OSPFv2 / OSPFv3 link-state routing, router IDs, area assi
 | `show ip ospf database` | View summary of the OSPF Link-State Database (LSDB). |
 | `show ipv6 protocols` | Briefly inspect OSPFv3 process IDs, router IDs, and enabled IPv6 interfaces. |
 
+---
+
+## 15. Secure Access & Device Hardening
+Configures local user credentials, administrative privilege levels, password encryption, SSH management, and VTY/Console line security.
+
+| Command | Description |
+| :--- | :--- |
+| `username name [privilege level] secret password` | Create a local user account with an encrypted secret password and optional privilege level (0–15). |
+| `enable secret password` | Set an encrypted password for accessing Privileged EXEC mode (overrides plain `enable password`). |
+| `service password-encryption` | Encrypt all plain-text passwords stored in the configuration file. |
+| `ip domain name domain-name` | Configure a DNS domain name required for generating SSH RSA keys. |
+| `crypto key generate rsa general-keys [modulus bits]` | Generate RSA key pairs required to enable the SSH server (e.g., 2048 or 4096 bits). |
+| `ip ssh version 2` | Force the router or switch to use SSH Version 2 exclusively. |
+| `transport input ssh` | Restrict virtual terminal lines (VTY) to accept SSH connections only (disables clear-text Telnet). |
+| `transport input {ssh \| telnet \| none \| all}` | Specify permitted inbound remote management protocols on VTY lines. |
+| `login local` | Configure line authentication (Console or VTY) to require credentials defined in the local user database. |
+| `aaa new-model` | Enable Authentication, Authorization, and Accounting (AAA) globally on the device. |
+| `access-class ACL_num in` | Apply an Access Control List to VTY lines to restrict remote CLI management to authorized IP addresses. |
+| `exec-timeout minutes [seconds]` | Set the inactive session timeout period before automatically logging off a CLI line. |
+| `logging synchronous` | Prevent system console log messages from interrupting typed CLI commands. |
+| `show ip ssh` | Display SSH server status, enabled version, and global parameter settings. |
+| `show ssh` | View active incoming SSH control and data connections and connected users. |
+
+---
+ 
